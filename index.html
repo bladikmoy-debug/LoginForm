@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="login-container">
+
+    <h2>Вхід</h2>
+    <form>
+      <label for="fname">Ім'я:</label>
+      <div class="input-box">
+        <i class="fa fa-user"></i>
+        <input type="text" id="fname" name="fname" placeholder="Введіть ім'я" required>
+      </div>
+
+      <label for="lname">Прізвище:</label>
+      <div class="input-box">
+        <i class="fa fa-user"></i>
+        <input type="text" id="lname" name="lname" placeholder="Введіть прізвище" required>
+      </div>
+
+      <label for="email">Електронна пошта:</label>
+      <div class="input-box">
+        <i class="fa fa-envelope"></i>
+        <input type="email" id="email" name="email" placeholder="Введіть email" required>
+      </div>
+
+      <label for="password">Пароль:</label>
+      <div class="input-box">
+        <i class="fa fa-lock"></i>
+        <input type="password" id="password" name="password" placeholder="Введіть пароль" required minlength="6">
+      </div>
+
+      <div class="checkbox">
+        <input type="checkbox" id="showPassword">
+        <label for="showPassword">Показати пароль</label>
+      </div>
+
+      <button type="submit">Увійти</button>
+
+      <div class="language-switcher">
+        <button type="button" id="langBtn">EN/UA</button>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    const passwordInput = document.getElementById("password");
+    const checkbox = document.getElementById("showPassword");
+
+    checkbox.addEventListener("change", function() {
+      passwordInput.type = this.checked ? "text" : "password";
+    });
+
+
+    const translations = {
+      en: {
+        heading: "Login",
+        fnameLabel: "First Name:",
+        lnameLabel: "Last Name:",
+        emailLabel: "Email:",
+        passwordLabel: "Password",
+        showPassword: "Show Password",
+        submitBtn: "Login",
+        fnamePlaceholder: "Enter first name",
+        lnamePlaceholder: "Enter last name",
+        emailPlaceholder: "Enter email",
+        passwordPlaceholder: "Enter password"
+      },
+      ua: {
+        heading: "Вхід",
+        fnameLabel: "Ім'я:",
+        lnameLabel: "Прізвище:",
+        emailLabel: "Електронна пошта:",
+        passwordLabel: "Пароль",
+        showPassword: "Показати пароль",
+        submitBtn: "Увійти",
+        fnamePlaceholder: "Введіть ім'я",
+        lnamePlaceholder: "Введіть прізвище",
+        emailPlaceholder: "Введіть email",
+        passwordPlaceholder: "Введіть пароль"
+      }
+    };
+
+    let currentLang = "ua";
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLang = currentLang === "ua" ? "en" : "ua";
+      const t = translations[currentLang];
+
+      document.querySelector(".login-container h2").textContent = t.heading;
+
+      const labels = document.querySelectorAll(".login-container label");
+      labels[0].textContent = t.fnameLabel;
+      labels[1].textContent = t.lnameLabel;
+      labels[2].textContent = t.emailLabel;
+      labels[3].textContent = t.passwordLabel;
+      labels[4].textContent = t.showPassword;
+
+      document.querySelector(".login-container button[type='submit']").textContent = t.submitBtn;
+
+      document.getElementById("fname").placeholder = t.fnamePlaceholder;
+      document.getElementById("lname").placeholder = t.lnamePlaceholder;
+      document.getElementById("email").placeholder = t.emailPlaceholder;
+      document.getElementById("password").placeholder = t.passwordPlaceholder;
+    });
+  </script>
+</body>
+</html>
